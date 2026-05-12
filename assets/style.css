@@ -1,0 +1,116 @@
+/* =========================================
+   Acoustic Digital Twin - V4 Cinematic Glassmorphism
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Roboto+Mono:wght@300;400;600&display=swap');
+
+/* 1. THE VIBRANT ANIMATED GRID (Marvel / JARVIS Effect) */
+.stApp {
+    background-color: #02040A; /* Absolute deep void */
+    
+    /* Layer 1 & 2: The Cyan Grid. Layer 3: The moving luminous wave */
+    background-image: 
+        linear-gradient(rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+        radial-gradient(circle at 0% 50%, rgba(0, 229, 255, 0.15) 0%, transparent 50%);
+    
+    background-size: 50px 50px, 50px 50px, 200% 200%;
+    
+    /* gridDrift moves the lines continuously. waveSweep pulses the light across the screen */
+    animation: gridDrift 20s linear infinite, waveSweep 12s ease-in-out infinite alternate;
+    color: #EFECE3 !important;
+}
+
+@keyframes gridDrift {
+    0% { background-position: 0 0, 0 0, 0% 50%; }
+    100% { background-position: 50px 50px, 50px 50px, 0% 50%; }
+}
+
+@keyframes waveSweep {
+    0% { background-position: 0 0, 0 0, 0% 50%; }
+    100% { background-position: 0 0, 0 0, 100% 50%; }
+}
+
+/* Hide Default Web Elements */
+header, footer, div[data-testid="stSidebar"] {
+    visibility: hidden;
+    height: 0;
+}
+
+/* 2. DOMINANT TYPOGRAPHY */
+h1, h2, h3, h4 {
+    font-family: 'Rajdhani', sans-serif !important;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem !important;
+}
+
+/* Scale up the top headers significantly */
+h1 {
+    font-size: 4.5rem !important; /* Massive central title */
+    letter-spacing: 4px;
+    text-shadow: 0px 0px 20px rgba(0, 229, 255, 0.6); /* Core glow */
+}
+
+h2 {
+    font-size: 2.2rem !important;
+    letter-spacing: 2px;
+}
+
+h3 {
+    font-size: 1.3rem !important;
+    letter-spacing: 1px;
+}
+
+p, span, div {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.95rem;
+    color: #A0B2C9;
+}
+
+/* 3. PURE GLASSMORPHISM PANELS */
+div[data-testid="stHorizontalBlock"] > div {
+    /* The box remains a dark, semi-transparent frosted glass */
+    background: rgba(2, 4, 10, 0.5) !important; 
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-top: 1px solid #ffffff;
+    border-radius: 6px;
+    padding: 15px;
+    
+    /* The blurring of the grid behind the box */
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    
+    /* Smooth physics for the hover transition */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease-in-out !important;
+}
+
+/* 4. THE HALO HOVER EFFECT */
+div[data-testid="stHorizontalBlock"] > div:hover {
+    /* Minimal lift */
+    transform: translateY(-2px) !important;
+    
+    /* Box background DOES NOT change. Instead, a halo of light emits from behind it */
+    box-shadow: 0px 0px 30px rgba(0, 229, 255, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* 5. BUTTON ARCHITECTURE (Neon Wireframe) */
+.stButton > button {
+    background: transparent !important;
+    color: #60dfed !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 1px;
+    font-family: 'Rajdhani', sans-serif !important;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    width: 100%;
+    padding: 0.5rem 1rem !important;
+    box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.1);
+}
+
+.stButton > button:hover {
+    background: rgba(0, 229, 255, 0.1) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.5), inset 0 0 15px rgba(0, 229, 255, 0.3);
+}
